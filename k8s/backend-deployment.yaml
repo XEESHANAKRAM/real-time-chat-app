@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+Kind: Deployment
+metadata:
+  name: chat-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chat-backend
+  template:
+    "metadata:":
+      labels:
+        app: chat-backend
+    spec:
+      containers:
+      - name: chat-backend
+        image: xeeshanakram/chat-backend
+        ports:
+        - containerPort: 3000
+---
+apiVersion: v1
+kind: service
+metadata:
+  name: chat-backend
+spec:
+  selector:
+    app: chat-backend
+  ports:
+  - protocol: TCP
+  - port: 3000
+    targetPort: 3000
